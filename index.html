@@ -71,20 +71,32 @@
     :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 
     /* ============ PRELOADER ============ */
-    .preloader {
-      position: fixed; inset: 0; z-index: 999;
-      background: radial-gradient(circle at 50% 40%, var(--emerald-mid), var(--forest-deep) 75%);
+   .preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, var(--emerald-mid), var(--forest-deep) 78%);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    .preloader.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
     }
     .preloader-emblem {
-      width: 104px; height: 104px; border-radius: 50%; overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 42px rgba(215, 178, 124, 0.38);
+      width: 108px; height: 108px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 42px rgba(215, 178, 124, 0.4);
       background: var(--emerald);
+      animation: logoReveal 1.2s ease-out forwards;
     }
     .preloader-emblem img { width: 100%; height: 100%; object-fit: cover; }
     .preloader span {
-      font-size: 0.76rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-bright);
+      font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-bright);
+    }
+    @keyframes logoReveal {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     /* ============ TRANSPARENT OLD-MONEY TOP BAR + HEADER ============ */
@@ -1630,6 +1642,24 @@
         });
       });
     });
+  </script>
+  <script>
+    (function () {
+      function openSite() {
+        var pre = document.getElementById("preloader");
+        if (!pre || pre.dataset.opened === "1") return;
+        pre.dataset.opened = "1";
+        pre.classList.add("is-done");
+        setTimeout(function () {
+          pre.style.display = "none";
+        }, 850);
+      }
+
+      window.addEventListener("load", function () {
+        setTimeout(openSite, 900);
+      });
+      setTimeout(openSite, 2000);
+    })();
   </script>
 </body>
 </html>
