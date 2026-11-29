@@ -16,7 +16,6 @@
 
   <style>
     :root {
-      /* Luxury Emerald, Sage, Ivory & Antique Gold Palette */
       --forest-deep: #091813;
       --emerald-dark: #0f3d34;
       --emerald-mid: #185844;
@@ -180,17 +179,6 @@
       object-fit: cover;
     }
 
-    .logo-fallback {
-      display: none;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.08em;
-      text-align: center;
-      line-height: 1.05;
-    }
-
     nav ul {
       display: flex;
       list-style: none;
@@ -305,7 +293,7 @@
       cursor: pointer;
     }
 
-    /* Full-Size Hero with Video + Emerald Gradient Side */
+    /* Full-Size Hero with Video + Emerald Transition */
     .hero {
       position: relative;
       min-height: min(92vh, 820px);
@@ -330,7 +318,6 @@
       filter: saturate(1.12) contrast(1.04);
     }
 
-    /* Left side transitions smoothly into deep emerald botanical tone */
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -399,7 +386,6 @@
       margin-bottom: 26px;
     }
 
-    /* Animated Live Banner Strip inside Hero */
     .hero-live-banner {
       display: inline-flex;
       align-items: center;
@@ -429,7 +415,6 @@
       color: var(--ivory);
     }
 
-    /* Floating Botanical Glass Card on Right of Hero */
     .hero-glass-panel {
       justify-self: end;
       background: rgba(15, 61, 52, 0.52);
@@ -546,7 +531,7 @@
       font-size: 1.05rem;
     }
 
-    /* Wavy Marquee (NOT a straight line) */
+    /* Wavy Marquee */
     .wave-marquee-wrap {
       background: var(--emerald-dark);
       padding: 10px 0 26px;
@@ -619,7 +604,6 @@
       transform: scale(1.06);
     }
 
-    /* Animated Interior Pop-in Card */
     .interior-popup {
       position: absolute;
       bottom: 22px;
@@ -1096,8 +1080,7 @@
   <!-- Opening Preloader -->
   <div class="preloader" id="preloader">
     <div class="preloader-emblem">
-      <img src="logo.png" alt="The Citrus Café Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <span class="logo-fallback">THE<br>CITRUS<br>CAFÉ</span>
+      <img src="The Citrus Café Emblem_2.png" alt="The Citrus Café Emblem">
     </div>
     <span style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-bright);">Yerevan Botanical Lounge</span>
   </div>
@@ -1118,8 +1101,7 @@
   <header>
     <div class="container nav-inner">
       <a href="#home" class="logo-link" aria-label="The Citrus Café">
-        <img src="logo.png" alt="The Citrus Café Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="logo-fallback">THE<br>CITRUS<br>CAFÉ</span>
+        <img src="The Citrus Café Emblem_2.png" alt="The Citrus Café Logo">
       </a>
 
       <nav>
@@ -1150,8 +1132,8 @@
   <!-- Full-Size Hero with Video + Emerald Transition -->
   <section class="hero" id="home">
     <div class="hero-video-bg">
-      <video id="heroVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1600&q=80">
-        <source src="hero.mp4" type="video/mp4">
+      <video id="heroVideo" autoplay muted loop playsinline>
+        <source src="video_1.mp4" type="video/mp4">
       </video>
     </div>
     <div class="hero-scrim"></div>
@@ -1242,7 +1224,7 @@
     <div class="wave-marquee-wrap" style="margin-top:42px;padding-bottom:0;">
       <div class="wave-marquee-inner">
         <svg class="wave-svg-bg" viewBox="0 0 1440 80" preserveAspectRatio="none">
-          <path id="marqueeCurve" d="M0,45 Q360,10 720,45 T1440,45" fill="none" stroke="rgba(226,190,121,0.38)" stroke-width="1.5" />
+          <path d="M0,45 Q360,10 720,45 T1440,45" fill="none" stroke="rgba(226,190,121,0.38)" stroke-width="1.5" />
         </svg>
         <div class="wave-track-box">
           <div class="wave-track">
@@ -1417,8 +1399,7 @@
     <div class="container">
       <div class="footer-grid">
         <a href="#home" class="logo-link" aria-label="The Citrus Café">
-          <img src="logo.png" alt="The Citrus Café Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <span class="logo-fallback">THE<br>CITRUS<br>CAFÉ</span>
+          <img src="The Citrus Café Emblem_2.png" alt="The Citrus Café Emblem">
         </a>
 
         <div class="newsletter-col">
@@ -1473,7 +1454,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Translations (HY / RU / EN)
     const i18n = {
       en: {
         nav_home: "Home", nav_menu: "Menu", nav_about: "About Us",
@@ -1525,12 +1505,10 @@
       });
     });
 
-    // Mobile nav toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navList = document.getElementById('navList');
     mobileMenuBtn.addEventListener('click', () => navList.classList.toggle('open'));
 
-    // Video mute/unmute toggle
     const heroVideo = document.getElementById('heroVideo');
     const soundBtn = document.getElementById('toggleVideoSound');
     soundBtn.addEventListener('click', () => {
@@ -1538,7 +1516,6 @@
       soundBtn.textContent = heroVideo.muted ? '🔇 Unmute' : '🔊 Mute';
     });
 
-    // Rotating Hero Banner Messages
     const bannerMessages = [
       "Morning citrus roast & warm orange-blossom pastries fresh from the conservatory.",
       "Weekly Botanica plant-care evenings & single-origin pour-overs in Yerevan.",
@@ -1561,7 +1538,6 @@
       }
     }, 4500);
 
-    // Filter Menu
     document.querySelectorAll('.filter-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -1573,7 +1549,6 @@
       });
     });
 
-    // Cart State
     let orderBag = [];
     const cartDrawer = document.getElementById('cartDrawer');
     document.getElementById('cartOpenBtn').addEventListener('click', () => cartDrawer.classList.add('open'));
@@ -1625,7 +1600,6 @@
       notify('Order received! Preparing at The Citrus Café.');
     }
 
-    // Newsletter
     document.getElementById('subForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('subEmail');
@@ -1640,12 +1614,10 @@
       setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    // GSAP Animations
     window.addEventListener('DOMContentLoaded', () => {
       if (!window.gsap) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Opening curtain animation
       const tl = gsap.timeline();
       tl.to('.preloader', {
         yPercent: -100,
@@ -1661,7 +1633,6 @@
         ease: 'power3.out'
       }, '-=0.35');
 
-      // Gentle ambient motion on hero glass panel
       gsap.to('.hero-glass-panel', {
         y: -8,
         duration: 2.8,
@@ -1670,7 +1641,6 @@
         ease: 'sine.inOut'
       });
 
-      // Signatures stagger
       gsap.from('.gsap-sig', {
         scale: 0.94,
         y: 26,
@@ -1685,7 +1655,6 @@
         }
       });
 
-      // Interior photo parallax & pop-in card reveal
       gsap.to('.interior-photo', {
         scale: 1,
         yPercent: 6,
@@ -1711,7 +1680,6 @@
         }
       });
 
-      // Section reveals & cards
       gsap.utils.toArray('.gsap-reveal').forEach(el => {
         gsap.from(el, {
           y: 24,
